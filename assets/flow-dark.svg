@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="920" height="220" role="img" aria-labelledby="flow-dark-title flow-dark-desc">
+  <title id="flow-dark-title">wallet-hygiene 3-step checkup flow</title>
+  <desc id="flow-dark-desc">01 Approvals to 02 Protocol Safety to 03 Short Report. Read-only by default for EVM and Solana.</desc>
+  <style>
+    .card {
+      fill: #261C20;
+      stroke: #B59DC0;
+      stroke-width: 1.5;
+    }
+    .step-num {
+      fill: #E38DA8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .step-title {
+      fill: #F6EDF0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .step-sub {
+      fill: #CBB8C0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+    }
+    .footer-note {
+      fill: #CBB8C0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .arrow {
+      fill: none;
+      stroke: #E38DA8;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+
+  <!-- Step 1: 01 Approvals -->
+  <rect class="card" x="20" y="24" width="248" height="128" rx="12" />
+  <text x="144" y="64" text-anchor="middle">
+    <tspan class="step-num">01</tspan><tspan class="step-title">  Approvals</tspan>
+  </text>
+  <text class="step-sub" x="144" y="94" text-anchor="middle">Revoke.cash · Permit2 · 7702</text>
+  <text class="step-sub" x="144" y="116" text-anchor="middle">SPL delegates · Sol Incinerator</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line class="arrow" x1="280" y1="88" x2="322" y2="88" />
+  <path class="arrow" d="M316 82 L324 88 L316 94" />
+
+  <!-- Step 2: 02 Protocol Safety -->
+  <rect class="card" x="336" y="24" width="248" height="128" rx="12" />
+  <text x="460" y="64" text-anchor="middle">
+    <tspan class="step-num">02</tspan><tspan class="step-title">  Protocol Safety</tspan>
+  </text>
+  <text class="step-sub" x="460" y="94" text-anchor="middle">TVL · audits · fork checks</text>
+  <text class="step-sub" x="460" y="116" text-anchor="middle">is-protocol-safe evaluation</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line class="arrow" x1="596" y1="88" x2="638" y2="88" />
+  <path class="arrow" d="M632 82 L640 88 L632 94" />
+
+  <!-- Step 3: 03 Short Report -->
+  <rect class="card" x="652" y="24" width="248" height="128" rx="12" />
+  <text x="776" y="64" text-anchor="middle">
+    <tspan class="step-num">03</tspan><tspan class="step-title">  Short Report</tspan>
+  </text>
+  <text class="step-sub" x="776" y="94" text-anchor="middle">Ranked risks · custody tiering</text>
+  <text class="step-sub" x="776" y="116" text-anchor="middle">Exact action links per wallet</text>
+
+  <!-- Bottom Note -->
+  <text class="footer-note" x="460" y="188" text-anchor="middle">Read-only by default · EVM + Solana</text>
+</svg>

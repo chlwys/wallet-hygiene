@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "wallet-hygiene",
+  "description": "Read-only crypto wallet checkups and protocol safety reviews for EVM and Solana.",
+  "owner": {
+    "name": "wallet-hygiene contributors"
+  },
+  "plugins": [
+    {
+      "name": "wallet-hygiene",
+      "description": "Check wallet approvals, map protocol exposure, evaluate DeFi risk, and output a short action report.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/wallet-checkup",
+        "./skills/is-protocol-safe"
+      ]
+    }
+  ]
+}

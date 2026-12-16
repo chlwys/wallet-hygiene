@@ -40,39 +40,33 @@ See [QUICKSTART.md](./QUICKSTART.md) for a 60-second walkthrough.
 
 | Skill | Purpose | Entrypoint |
 | :--- | :--- | :--- |
-| `wallet-checkup` | 3-step checkup for one or more EVM and Solana addresses: approvals/delegations, protocol mapping, extra hygiene checks, and a short report with exact action links. | [`skills/wallet-checkup/SKILL.md`](./skills/wallet-checkup/SKILL.md) |
+| `wallet-checkup` | 3-step checkup for one or more EVM and Solana addresses: ranks approvals using `is-protocol-safe` tiers, maps protocol exposure, scores total urgency (`0–100`), and returns a concise grouped action table. | [`skills/wallet-checkup/SKILL.md`](./skills/wallet-checkup/SKILL.md) |
 | `is-protocol-safe` | Standalone protocol safety evaluator (`LOW RISK`, `MID RISK`, `HIGH RISK`, `CRITICAL`) grounded in 2025–2026 exploit patterns. | [`skills/is-protocol-safe/SKILL.md`](./skills/is-protocol-safe/SKILL.md) |
 
-Both skills ship optional, zero-dependency Python 3.9+ helper scripts (`skills/wallet-checkup/scripts/wallet_links.py` and `skills/is-protocol-safe/scripts/fetch_protocol_signals.py`). They run offline or fetch public protocol signals via `urllib` without API keys.
+Both skills ship optional, zero-dependency Python 3.9+ helper scripts (`skills/wallet-checkup/scripts/wallet_links.py`, `skills/wallet-checkup/scripts/urgency_score.py`, and `skills/is-protocol-safe/scripts/fetch_protocol_signals.py`). They run offline or fetch public protocol signals via `urllib` without API keys.
 
 ## Example Short Report
 
-```text
-Wallet Checkup Summary (Read-Only)
-==================================
-Checked: 2 addresses (1 EVM, 1 Solana)
+```markdown
+### Total Urgency: 82 / 100 — CRITICAL (Act NOW)
+Checked: 2 addresses (1 EVM, 1 Solana) · No EIP-7702 delegation detected.
 
-1. Main EVM (0x71C7...89A3) — ACTION NEEDED
-   - Approvals: 2 unlimited ERC-20 approvals idle > 180d (Old Router, Unknown Spender)
-     Action: Review and revoke at https://revoke.cash/address/0x71C7...89A3?chainId=1
-   - Protocols:
-     * Aave V3 (Ethereum) — LOW RISK — Active lending position ($4,200)
-     * Uniswap V3 LP (Arbitrum) — MID RISK — Idle range out of bounds ($610); exit idle funds
-     * Legacy Vault Fork (Base) — HIGH RISK — TVL < $10M, 0 audits; withdraw immediately
-   - Hygiene: No EIP-7702 delegation detected. 1 spam NFT ignored (do not interact).
+**Approvals (4 to revoke):** 1 CRITICAL · 1 HIGH · 1 MID · 1 LOW
 
-2. Solana Hot (7xKX...9mPq) — REVIEW SOON
-   - Delegations: 1 active SPL token delegate on USDC
-     Action: Revoke via Famous Fox (https://famousfoxes.com/revoke) or `spl-token revoke`
-   - Protocols:
-     * Raydium V3 Legacy Pool — HIGH RISK — Deprecated legacy pool; migrate or withdraw
-   - Hygiene: 14 empty token accounts (~0.028 SOL rent recoverable)
-     Action: Reclaim rent at https://sol-incinerator.com
+| Urgency | Action | Chain | Asset | Spender (Tier) | At Risk | Link |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **CRITICAL** | Revoke NOW | Ethereum | Milady NFTs | Blur (old) (`HIGH_RISK`) | 4 NFTs | [Revoke](https://revoke.cash/address/0x71C7...89A3?chainId=1) |
+| **HIGH** | Revoke NOW | Arbitrum | USDC.E | GMX V1 (`HIGH_RISK`) | $0 | [Revoke](https://revoke.cash/address/0x71C7...89A3?chainId=42161) |
+| MID | Revoke soon | Solana | USDC ATA | Legacy Router (`MID_RISK`) | $0 | [Famous Fox](https://famousfoxes.com/revoke) |
+| LOW | Still revoke (good practice) | Ethereum | USDC | Aave V3 (`LOW_RISK`) | $0 | [Revoke](https://revoke.cash/address/0x71C7...89A3?chainId=1) |
 
-Next Steps (In Order)
-1. Withdraw from Legacy Vault Fork and Raydium V3 Legacy Pool.
-2. Revoke the 2 idle EVM approvals and 1 Solana SPL delegate.
-3. Move long-term savings from hot wallets into a separate cold/multisig tier.
+*LOW approvals are lower immediate risk, but still revoke them as good practice once higher-urgency items are cleared.*
+
+**Protocols & Hygiene:**
+- **Aave V3 (Ethereum):** `LOW RISK` (`Keep`) — Active lending ($4,200).
+- **Uniswap V3 LP (Arbitrum):** `MID RISK` (`Exit Idle Funds`) — Out-of-range idle LP ($610).
+- **Legacy Vault Fork (Base):** `HIGH RISK` (`Exit Urgently`) — TVL < $10M, 0 audits.
+- **Solana Hot (`7xKX...9mPq`):** 14 empty ATAs (~0.028 SOL rent) — [Sol Incinerator](https://sol-incinerator.com).
 ```
 
 ## Safety Guarantees

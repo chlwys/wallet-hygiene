@@ -1,6 +1,31 @@
 # Approvals and Delegations: EVM and Solana
 
-Default rule: **revoke by default**. Any allowance or delegate that is not required for an active position or an imminent transaction should be revoked—with one strict exception for gas-drain scam tokens below.
+Default rule: **revoke by default**, ranked by urgency. Any allowance or delegate not required for an active position or imminent transaction should be revoked—with one strict exception for gas-drain scam tokens below.
+
+## Ranking Approvals by Protocol Risk and Urgency
+
+Rank every lingering ERC-20 allowance, NFT `setApprovalForAll`, Permit2 sub-spender, Solana ATA delegate, and EIP-7702 delegation using the same protocol safety tiers as `is-protocol-safe` (`LOW_RISK`, `MID_RISK`, `HIGH_RISK`, `CRITICAL`), combined with live asset exposure. Use `scripts/urgency_score.py` to compute a **Total Urgency Score (`0–100`)** and group revocations from highest to lowest urgency in one concise table.
+
+| Urgency | Trigger Criteria | Required Action |
+| :--- | :--- | :--- |
+| **`CRITICAL`** | Exploited/malicious spender (`CRITICAL`), unexpected EIP-7702 delegation, Token-2022 Permanent Delegate, OR any `HIGH_RISK` / `UNKNOWN` / deprecated spender with **active tokens or NFTs at risk right now**. | **Revoke NOW** *(or Exit / sell NOW for permanent delegates)* |
+| **`HIGH`** | Spender protocol rated `HIGH_RISK` or `UNKNOWN` (deprecated legacy contract like `Blur (old)`, `GMX V1`, `Quixotic`, small TVL `<$10M`, custom-deployment fork, Stage-0 small L2) even at `$0` balance (re-use hazard); OR unlimited approval on active value (`>=$10` or NFTs) to a `MID_RISK` protocol. | **Revoke NOW** |
+| **`MID`** | Stale `MID_RISK` spender (established DEX, router, bridge, or Permit2) at `$0`, OR unlimited `LOW_RISK` approval on `>=$100` / NFTs not actively needed. | **Revoke soon** |
+| **`LOW`** | Blue-chip `LOW_RISK` spender (e.g., Aave V3, Sky, active OpenSea Seaport) with `$0` or tiny leftover exposure. | **Still revoke (good practice)** |
+| **`SKIP`** | Unsolicited scam/airdrop token where calling `approve(0)` risks draining `$50–$100+` in gas. | **Do NOT revoke (gas scam)** |
+
+### Total Wallet Urgency Score (`0–100`)
+
+Combine approval risk, `is-protocol-safe` position risk, and extra health flags into one wallet-level urgency score:
+
+- **`75–100` (`CRITICAL` — Act NOW):** Active exposure to risky/compromised spenders, EIP-7702 unexpected delegation, sweeper signs, or non-dust funds in a `CRITICAL` protocol.
+- **`50–74` (`HIGH` — Act today):** `HIGH` approvals (bad/deprecated/unknown spenders), non-dust funds in `HIGH_RISK` protocols, or heavy approval debt.
+- **`25–49` (`MID` — Clean up soon):** `MID` approvals, idle DEX/LP positions, or routine custody/rent cleanup.
+- **`0–24` (`LOW` — Routine cleanup):** Clean wallet or `LOW` zero-balance approvals only (still revoke leftovers as good practice).
+
+> **Rotation rule:** If an old EOA has dozens of stale L1 approvals (`>=30`) and modest liquid funds, migrating assets to a fresh wallet is often cheaper and safer than paying gas for every individual revoke.
+
+---
 
 ## Critical Warning: Gas-Token Revoke Scams
 

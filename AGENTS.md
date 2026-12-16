@@ -23,7 +23,8 @@ wallet-hygiene/
 │   │   ├── SKILL.md                       # Primary 3-step EVM + Solana wallet checkup skill
 │   │   ├── references/                    # Chain checklists, revoke tools, hygiene notes
 │   │   └── scripts/
-│   │       └── wallet_links.py            # Offline address classifier, batch parser, link builder
+│   │       ├── wallet_links.py            # Offline address classifier, batch parser, link builder
+│   │       └── urgency_score.py           # Protocol-aligned approval ranker, 0-100 urgency scorer, table renderer
 │   └── is-protocol-safe/
 │       ├── SKILL.md                       # Standalone protocol safety evaluation skill
 │       ├── references/                    # 2025-2026 exploit patterns & scoring rubric
@@ -36,9 +37,9 @@ wallet-hygiene/
 ## Skill Routing
 
 1. **Full wallet checkup (`wallet-checkup`):**
-   - Step 1: Classify EVM (`0x...`) and Solana (base58) addresses, then surface approval and delegation checks (`revoke.cash` for ERC-20/NFT/Permit2/EIP-7702 on EVM; Famous Fox, Sol Incinerator, and `spl-token revoke` on Solana).
+   - Step 1: Classify EVM (`0x...`) and Solana (base58) addresses, surface approval and delegation checks (`revoke.cash` for ERC-20/NFT/Permit2/EIP-7702 on EVM; Famous Fox, Sol Incinerator, and `spl-token revoke` on Solana), and rank every approval using `is-protocol-safe` tiers (`CRITICAL` / `HIGH` → **Revoke NOW**, `MID` → **Revoke soon**, `LOW` → **Still revoke (good practice)**, `SKIP` → gas-drain scam).
    - Step 2: Map where funds and NFTs live (DeBank, Zerion, Blockscout on EVM; Jupiter Portfolio, Solscan, Helius DAS on Solana) and route every protocol holding user funds through `is-protocol-safe`.
-   - Step 3: Run extra hygiene checks (deprecated legacy pools, EIP-7702 sweepers, custody tiering, Solana empty ATA rent, bridged/stablecoin risk, spam NFTs) and emit a short, prioritized report with exact clickable links.
+   - Step 3: Run extra hygiene checks (deprecated legacy pools, EIP-7702 sweepers, custody tiering, Solana empty ATA rent, bridged/stablecoin risk, spam NFTs), compute a **Total Urgency Score (`0–100`)** via `urgency_score.py`, and emit a concise, human-readable grouped revocation table with exact clickable links.
 2. **Standalone protocol evaluation (`is-protocol-safe`):**
    - Evaluates any DeFi protocol into `LOW RISK`, `MID RISK`, `HIGH RISK`, or `CRITICAL`.
    - Safe (`LOW RISK`) requires very large TVL, battle-tested age, active usage, and clean security signals (e.g., Aave V3, Sky/MakerDAO).

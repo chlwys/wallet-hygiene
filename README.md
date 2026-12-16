@@ -12,25 +12,23 @@ Read-only security checkup skills for EVM and Solana wallets. Point your coding 
 
 ## Install
 
-Replace `<your-github-username>/wallet-hygiene` with your fork or published repository slug once published.
-
 **Skills CLI (Claude Code, Codex, Antigravity, Cursor, and compatible agents):**
 
 ```bash
-npx skills add <your-github-username>/wallet-hygiene
+npx skills add chlwys/wallet-hygiene
 ```
 
 **Claude Code Plugin Marketplace:**
 
 ```text
-/plugin marketplace add <your-github-username>/wallet-hygiene
+/plugin marketplace add chlwys/wallet-hygiene
 /plugin install wallet-hygiene@wallet-hygiene
 ```
 
 **Manual Copy (Antigravity, Codex, Cursor):**
 
 ```bash
-git clone https://github.com/<your-github-username>/wallet-hygiene.git
+git clone https://github.com/chlwys/wallet-hygiene.git
 cp -r wallet-hygiene/skills/wallet-checkup wallet-hygiene/skills/is-protocol-safe ~/.agents/skills/
 ```
 

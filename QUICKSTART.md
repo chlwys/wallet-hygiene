@@ -4,16 +4,14 @@ Lock down your EVM and Solana wallets in about 60 seconds. Everything runs read-
 
 ## 1. Install in One Command
 
-Replace `<your-github-username>/wallet-hygiene` with your fork or published repository slug:
-
 ```bash
-npx skills add <your-github-username>/wallet-hygiene
+npx skills add chlwys/wallet-hygiene
 ```
 
 If you use Claude Code plugins instead:
 
 ```text
-/plugin marketplace add <your-github-username>/wallet-hygiene
+/plugin marketplace add chlwys/wallet-hygiene
 /plugin install wallet-hygiene@wallet-hygiene
 ```
 
